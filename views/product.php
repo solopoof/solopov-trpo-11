@@ -1,0 +1,1 @@
+<h1><?= e($product->name) ?></h1><p class="price"><?= e($product->formattedPrice()) ?></p><p>В наличии: <?= $product->stock ?></p><form method="post" action="/cart/add"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="product_id" value="<?= $product->id ?>"><button>Добавить в корзину</button></form>

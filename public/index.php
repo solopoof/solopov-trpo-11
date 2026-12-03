@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__) . '/bootstrap.php';
+use App\Core\Router;
+use App\Controllers\HomeController;
+use App\Controllers\CatalogController;
+use App\Controllers\CartController;
+use App\Controllers\CheckoutController;
+use App\Controllers\ErrorController;
+$router = new Router();
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/about', [HomeController::class, 'about']);
+$router->get('/catalog', [CatalogController::class, 'index']);
+$router->get('/product', [CatalogController::class, 'show']);
+$router->get('/cart', [CartController::class, 'index']);
+$router->post('/cart/add', [CartController::class, 'add']);
+$router->post('/cart/update', [CartController::class, 'update']);
+$router->post('/cart/remove', [CartController::class, 'remove']);
+$router->get('/checkout', [CheckoutController::class, 'form']);
+$router->post('/checkout', [CheckoutController::class, 'create']);
+$router->get('/order/success', [CheckoutController::class, 'success']);
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
